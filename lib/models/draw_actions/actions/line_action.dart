@@ -8,7 +8,5 @@ class LineAction extends DrawAction {
   final Offset point2;
   final Color color;
 
-  // TODO(optional): Add support for different thicknesses
-
   LineAction(this.point1, this.point2, this.color);
 }

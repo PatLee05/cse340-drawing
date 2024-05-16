@@ -32,7 +32,6 @@ class DrawArea extends StatelessWidget {
     );
   }
 
-  // TODO(required): Finish the implenentation of this method and document it.
   //   Your implementation should explicitly handle *at least* all
   //   of the possible values of the Tool enum. (You can add more tools if you want).
   void _panStart(DragStartDetails details, DrawingProvider drawingProvider) {
@@ -42,10 +41,30 @@ class DrawArea extends StatelessWidget {
       case Tools.none:
         drawingProvider.pendingAction = NullAction();
         break;
+      // since it is drawing a straight line across two points,
+      // we only need the coordinates of the two points
+      // the color is already selected and in the provider
       case Tools.line:
         drawingProvider.pendingAction = LineAction(
           details.localPosition,
           details.localPosition,
+          drawingProvider.colorSelected,
+        );
+        break;
+      // since it is an oval, we can use the same logic as Line
+      // it creates an oval shape between two points
+      case Tools.oval:
+        drawingProvider.pendingAction = OvalAction(
+          details.localPosition,
+          details.localPosition,
+          drawingProvider.colorSelected,
+        );
+        break;
+      // since stroke can be for any purposes, there is not a singular shape to stroke
+      // we will use all of the coordinates to create a single stroke
+      case Tools.stroke:
+        drawingProvider.pendingAction = StrokeAction(
+          [details.localPosition],
           drawingProvider.colorSelected,
         );
         break;
@@ -54,7 +73,6 @@ class DrawArea extends StatelessWidget {
     }
   }
 
-  // TODO(required): Finish the implenentation of this method and document it.
   //   Your implementation should explicitly handle *at least* all
   //   of the possible values of the Tool enum. (You can add more tools if you want).
   void _panUpdate(DragUpdateDetails details, DrawingProvider drawingProvider) {
@@ -66,18 +84,40 @@ class DrawArea extends StatelessWidget {
       case Tools.line:
         final pendingAction = drawingProvider.pendingAction as LineAction;
         drawingProvider.pendingAction = LineAction(
-          pendingAction.point1,
+          pendingAction.point1,             
           details.localPosition,
           pendingAction.color,
         );
         break;
+      case Tools.oval:
+        final pendingAction = drawingProvider.pendingAction as OvalAction;
+        drawingProvider.pendingAction = OvalAction(
+          pendingAction.point1,             
+          details.localPosition,
+          pendingAction.color,
+        );
+        break;
+      // case Tools.stroke:
+      //   final pendingAction = drawingProvider.pendingAction as StrokeAction;
+      //   drawingProvider.pendingAction = StrokeAction(
+      //     pendingAction.points.add(details.localPosition);
+      //     drawingProvider.pendingAction = StrokeAction(
+      //       pendingAction.points,
+      //       pendingAction.color,
+      //     );
+      //   );
+      //  break;
       default:
         throw UnimplementedError('Tool not implemented: $currentTool');
     }
   }
 
-  // TODO(required): Implement and document this method
+  // this just lets the provider know that the gesture has ended
   void _panEnd(DragEndDetails details, DrawingProvider drawingProvider) {
+    final pendingAction = drawingProvider.pendingAction;
 
+    drawingProvider.add(pendingAction);
+
+    drawingProvider.pendingAction = NullAction();
   }
 }

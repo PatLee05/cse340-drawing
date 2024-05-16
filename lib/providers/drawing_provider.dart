@@ -98,7 +98,11 @@ class DrawingProvider extends ChangeNotifier {
   // so we can call the most recent action in _pastActions and add it to _futureActions
   // by adding it to _futureActions, it will allow us to call redo on that same action 
   undo() {
-    if (_pastActions.isNotEmpty) {
+    if (_pastActions.last == ClearAction()) {
+      _pastActions.removeLast();
+      _createCachedDrawing();
+      notifyListeners();
+    } else if (_pastActions.isNotEmpty) {
       _futureActions.add(_pastActions.last);
       _pastActions.removeLast();
       _createCachedDrawing();
@@ -125,6 +129,7 @@ class DrawingProvider extends ChangeNotifier {
   // it then notifies any listeners/consumers about the change
   clear() {
     _futureActions.clear();
+    _pastActions.add(ClearAction());
 
     _drawing = Drawing([], width: width, height: height);
     notifyListeners();

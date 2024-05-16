@@ -66,9 +66,9 @@ class Palette extends StatelessWidget {
               }
             },
             // has icons, tooltips, and semantics to make more accessible
-            icon: Icon(icon, semanticLabel: '${name} drawing tool',),
-            padding: EdgeInsets.all(10.0),
-            tooltip: '${name} drawing tool',
+            icon: Icon(icon, semanticLabel: '$name drawing tool',),
+            padding: const EdgeInsets.all(10.0),
+            tooltip: '$name drawing tool',
             // the icon buttons have a bigger size so it is easy for someone to touch
             iconSize: 50,
           ),
@@ -92,9 +92,9 @@ class Palette extends StatelessWidget {
             },
             // has icons, tooltips, and semantics to make more accessible
             // the color of the icon is the corresponding color
-            icon: Icon(Icons.square, semanticLabel: 'Color ${name}', color: color,),
+            icon: Icon(Icons.square, semanticLabel: 'Color $name', color: color,),
             padding: const EdgeInsets.all(10.0),
-            tooltip: 'Color ${name}',
+            tooltip: 'Color $name',
             // the icon buttons have a bigger size so it is easy for someone to touch
             iconSize: 50,
           ),
