@@ -55,12 +55,15 @@ class DrawingPainter extends CustomPainter {
       }
   }
 
-  // TODO(required): Add documentation for this method
   // TODO(required): In your own words, in the README, explain what the
   //   covariant keyword means, why this @override is legal, and what the logic
   //   behind this implementation is. 
   //   We have not gone over covariants in lecture, so you will need to
   //   look up the covariant keyword in the Dart language documentation.
+
+  // this method checks whether or not the current drawing is the same as the drawing represented by oldDelegate
+  // if the drawing is the same, then the user doesn't have to repaint
+  // if the drawing is different, then the user should repaint in order to not get unexpected errors
   @override
   bool shouldRepaint(covariant DrawingPainter oldDelegate) {
     return oldDelegate._drawing != _drawing;

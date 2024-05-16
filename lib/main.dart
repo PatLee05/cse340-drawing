@@ -28,15 +28,30 @@ class MainApp extends StatelessWidget {
       home: Scaffold(
         appBar: AppBar(
           title: const Text('Drawing App'),
-          actions: const <Widget>[
-            // TODO(required): Add a button to the AppBar that clears the drawing. 
-            //   It should call a method on this object called _clear. You must make it.
-            // TODO(required): Add a button to the AppBar that undoes the last action
-            //   It should call a method on this object called _undo. You must make it.
-            // TODO(required): Add a button to the AppBar that redoes the last undone action
-            //   It should call a method on this object called _redo. You must make it.
-            // See https://api.flutter.dev/flutter/material/AppBar-class.html
-            // TODO(optional): Make the undo and redo buttons be "greyed out" (disabled) when undo/redo isn't possible
+          actions: <Widget>[
+
+            IconButton(
+              icon: const Icon(Icons.undo_rounded, semanticLabel: 'Undo action',),
+              onPressed: () {
+                _undo(context);
+              },  
+              tooltip: 'Undo Action',
+            ),
+            IconButton(
+              onPressed: () {
+                _redo(context);
+              }, 
+              icon: const Icon(Icons.redo_rounded, semanticLabel: 'Redo action',), 
+              tooltip: 'Redo Action',
+            ),
+            IconButton(
+              onPressed: () {
+                _clear(context);
+              }, 
+              icon: const Icon(Icons.clear_rounded, semanticLabel: 'Clear drawing',), 
+              tooltip: 'Clear Drawing',
+            ),
+
           ]
         ),
         drawer: Drawer(
@@ -48,9 +63,21 @@ class MainApp extends StatelessWidget {
             child: DrawArea(width: width, height: height),
           ),
         ),
+        
       ),
     );
+  } // build
+
+  void _undo(BuildContext context) {
+    Provider.of<DrawingProvider>(context, listen: false).undo();
   }
 
+  void _redo(BuildContext context) {
+    Provider.of<DrawingProvider>(context, listen: false).redo();
+  }
+
+  void _clear(BuildContext context) {
+    Provider.of<DrawingProvider>(context, listen: false).clear();
+  }
 
 }
