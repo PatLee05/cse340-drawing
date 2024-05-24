@@ -7,7 +7,6 @@ class TextAction extends DrawAction {
   final String text;
   final Offset position;
   final Color color;
-  // TODO(optional): Add support for different fonts, sizes, styles, etc.
 
   TextAction(this.text, this.position, this.color);
 }

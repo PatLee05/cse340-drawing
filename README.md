@@ -34,7 +34,7 @@ How do you think you might use what you learned in the future?
 Were the examples and explanations from lecture helpful? How could they be improved in the future to assist with this assignment?
 
 Answer here: 
-I learned how to implement drawing tools, which is useful since it also taught me how to create canvases and drawings. I also find implementing undo and redo interesting since I had never thought about it and had always taken it for granted. I do want to try creating my own drawing app, since I find it to be challenging and I feel like I can improve my understanding of Flutter with it. I also liked the slider in the lecture. I think it is interesting and I am curious to see its implementation. I think that our past assignments, the spiderWebber app we did in lecture, and the time-travel slides were really helpful to me in doing this assignment. I think maybe giving a bit more specs would go a long way.
+I learned how to implement drawing tools, which is useful since it also taught me how to create canvases and drawings. I also find implementing undo and redo interesting since I had never thought about it and had always taken it for granted. I do want to try creating my own drawing app, since I find it to be challenging and I feel like I can improve my understanding of Flutter with it. I also liked the slider in the lecture. I think it is interesting and I am curious to see its implementation. I think that our past assignments, the spiderWebber app we did in lecture, and the time-travel slides were really helpful to me in doing this assignment. 
 
 ## Challenges
 
@@ -57,15 +57,17 @@ One mistake I had was understanding the oval drawing tool. I did it when I was t
 
 How much time (in minutes or hours of active work) did you spend working on this assignment?
 
-9 hours.
+Answer: 9 hours.
 
 What parts took the longest?
 
-draw_area, palette, and drawing_painter. In palette, my icon buttons are not getting selected, so I am confused and I spent like an hour trying to figure it out. Drawing painter was a confusing for me because I had to figure out how each drawing tool would behave and how to make it follow that behavior. In draw_area, I am confused as to how I should create a list of offsets for the stroke drawing tool. I am stuck there.
+Answer: draw_area, palette, and drawing_painter. In palette, my icon buttons are not getting selected, so I am confused and I spent like an hour trying to figure it out. Drawing painter was a confusing for me because I had to figure out how each drawing tool would behave and how to make it follow that behavior. In draw_area, I am confused as to how I should create a list of offsets for the stroke drawing tool. I am stuck there.
+
+Resubmission: It turns out that my app didn't work because I didn't pass in an action in the IconButton in palette. I thought I didn't need it since I wrapped the IconButton in Inkwell and I already added an action in the Inkwell's onPressed, but I guess I needed to add it in both.
 
 What could we do to make this assignment better in the future?
 
-I think giving the students a bit more grace, since there is a TA strike and giving a bit more detail in the specs would really help. I feel like for some of the questions, I had to guess what I am supposed to be doing.
+Answer: I think giving the students a bit more grace, since there is a TA strike and giving a bit more detail in the specs would really help. I feel like for some of the questions, I had to guess what I am supposed to be doing.
 
 ### Covariant
 
