@@ -54,6 +54,7 @@ class DrawingPainter extends CustomPainter {
         case OvalAction ovalAction:
           final paint = Paint()
             ..color = ovalAction.color
+            ..style = PaintingStyle.stroke
             ..strokeWidth = 2;
           canvas.drawOval(
             Rect.fromPoints(ovalAction.point1, ovalAction.point2), paint,
@@ -65,6 +66,7 @@ class DrawingPainter extends CustomPainter {
         case StrokeAction strokeAction:
           final paint = Paint()
             ..color = strokeAction.color
+            ..style = PaintingStyle.stroke
             ..strokeWidth = 2; 
           for (int i = 0; i < strokeAction.points.length - 1; i++) {
             canvas.drawLine(

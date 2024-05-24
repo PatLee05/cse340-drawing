@@ -97,16 +97,15 @@ class DrawArea extends StatelessWidget {
           pendingAction.color,
         );
         break;
-      // case Tools.stroke:
-      //   final pendingAction = drawingProvider.pendingAction as StrokeAction;
-      //   drawingProvider.pendingAction = StrokeAction(
-      //     pendingAction.points.add(details.localPosition);
-      //     drawingProvider.pendingAction = StrokeAction(
-      //       pendingAction.points,
-      //       pendingAction.color,
-      //     );
-      //   );
-      //  break;
+      case Tools.stroke:
+        final pendingAction = drawingProvider.pendingAction as StrokeAction;
+        final newPoints = List<Offset>.from(pendingAction.points)
+          ..add(details.localPosition);
+        drawingProvider.pendingAction = StrokeAction(
+          newPoints,
+          pendingAction.color,
+        );
+       break;
       default:
         throw UnimplementedError('Tool not implemented: $currentTool');
     }

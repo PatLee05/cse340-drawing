@@ -25,6 +25,7 @@ class MainApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      debugShowCheckedModeBanner: false, // to not cover the clear button
       home: Scaffold(
         appBar: AppBar(
           title: const Text('Drawing App'),

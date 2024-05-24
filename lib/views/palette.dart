@@ -11,7 +11,7 @@ class Palette extends StatelessWidget {
   //   Add more colors so that your users can be expressive
   @override
   Widget build(BuildContext context) {
-
+    
     return Consumer<DrawingProvider>(
       builder: (context, drawingProvider, unchangingChild) => ListView(
         scrollDirection: Axis.vertical,
@@ -19,21 +19,20 @@ class Palette extends StatelessWidget {
           const DrawerHeader(
             child: Text('Tools and Colors'),
           ),
-
           // we call _buildToolButton to create buttons for the user to choose which tool they want to use
           // each tool has a different behavior so the user can become creative in their drawings
           _buildToolButton(name: 'Line', icon: Icons.timeline_sharp, tool: Tools.line, provider: drawingProvider),
           _buildToolButton(name: 'Stroke', icon: Icons.brush, tool: Tools.stroke, provider: drawingProvider),
           // Add missing tools here
           _buildToolButton(name: 'Oval', icon: Icons.circle_outlined, tool: Tools.oval, provider: drawingProvider),
-
+          const Divider(),
           // we call _buildColorButton to create buttons for the user to choose which color they want to draw with
           // it is possible to use multiple colors in one drawing
           _buildColorButton('Red', Colors.red, drawingProvider),
           _buildColorButton('Yellow', Colors.yellow, drawingProvider),
           _buildColorButton('Green', Colors.green, drawingProvider),
           _buildColorButton('Blue', Colors.blue, drawingProvider),
-          _buildColorButton('Black', Colors.black, drawingProvider),
+          _buildColorButton('White', Colors.white, drawingProvider),
           // Add more colors here
         ],
       ),
@@ -46,6 +45,7 @@ class Palette extends StatelessWidget {
   //  If a tool is currently selected, that should be visible and denoted via Semantics
   //  Make sure that you make your tap targets big enough for someone to reliably hit with their finger. 
   Widget _buildToolButton({required String name, required IconData icon, required Tools tool, required DrawingProvider provider}) {
+    bool isSelected = provider.toolSelected == tool;
     // returns an Inkwell widget
     return InkWell(
       onTap: () {
@@ -58,15 +58,24 @@ class Palette extends StatelessWidget {
       },
       // creates an iconbutton that when pressed, will select the corresponding tool
       // if the current selected tool is the previously selected tool, the toolSelected property will be Tools.none
-        child: IconButton(
-            onPressed: () {},
-            // has icons, tooltips, and semantics to make more accessible
-            icon: Icon(icon, semanticLabel: '$name drawing tool',),
-            padding: const EdgeInsets.all(10.0),
-            tooltip: '$name drawing tool',
-            // the icon buttons have a bigger size so it is easy for someone to touch
-            iconSize: 50,
-          ),
+        child: Container(
+          color: isSelected ? Colors.grey[300] : Colors.transparent,
+          child: IconButton(
+              onPressed: () {
+                if (provider.toolSelected != tool) {
+                  provider.toolSelected = tool;
+                } else {
+                  provider.toolSelected = Tools.none;
+                }
+              },
+              // has icons, tooltips, and semantics to make more accessible
+              icon: Icon(icon, semanticLabel: '$name drawing tool',),
+              padding: const EdgeInsets.all(10.0),
+              tooltip: '$name drawing tool',
+              // the icon buttons have a bigger size so it is easy for someone to touch
+              iconSize: 50,
+            ),
+        ),
     );
   }
 
@@ -75,20 +84,24 @@ class Palette extends StatelessWidget {
   //  If a color is currently selected, that should be visible and denoted via Semantics
   //  Make sure that you make your tap targets big enough for someone to reliably hit with their finger. 
   Widget _buildColorButton(String name, Color color,  DrawingProvider provider) {
+    bool isSelected = provider.colorSelected == color;
     // returns an Inkwell widget
     return InkWell(
       onTap: () {provider.colorSelected = color;},
       // creates an iconbutton that when pressed, will select the corresponding color
-        child: IconButton(
-            onPressed: () {},
-            // has icons, tooltips, and semantics to make more accessible
-            // the color of the icon is the corresponding color
-            icon: Icon(Icons.square, semanticLabel: 'Color $name', color: color,),
-            padding: const EdgeInsets.all(10.0),
-            tooltip: 'Color $name',
-            // the icon buttons have a bigger size so it is easy for someone to touch
-            iconSize: 50,
-          ),
+        child: Container(
+          color: isSelected ? Colors.grey[300] : Colors.transparent,
+          child: IconButton(
+              onPressed: () {provider.colorSelected = color;},
+              // has icons, tooltips, and semantics to make more accessible
+              // the color of the icon is the corresponding color
+              icon: Icon(Icons.square, semanticLabel: 'Color $name', color: color,),
+              padding: const EdgeInsets.all(10.0),
+              tooltip: 'Color $name',
+              // the icon buttons have a bigger size so it is easy for someone to touch
+              iconSize: 50,
+            ),
+        ),
     );
   }
 }
