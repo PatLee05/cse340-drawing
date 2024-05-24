@@ -30,7 +30,7 @@ class MainApp extends StatelessWidget {
         appBar: AppBar(
           title: const Text('Drawing App'),
           actions: <Widget>[
-
+            const Text('Select a drawing tool to start drawing!'),
             IconButton(
               icon: const Icon(Icons.undo_rounded, semanticLabel: 'Undo action',),
               onPressed: () {
@@ -56,6 +56,7 @@ class MainApp extends StatelessWidget {
           ]
         ),
         drawer: Drawer(
+          semanticLabel: 'Drawing Tools and Colors',
           child: Palette(context),
         ),
         body: Center(

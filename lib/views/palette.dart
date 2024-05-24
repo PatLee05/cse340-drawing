@@ -58,23 +58,26 @@ class Palette extends StatelessWidget {
       },
       // creates an iconbutton that when pressed, will select the corresponding tool
       // if the current selected tool is the previously selected tool, the toolSelected property will be Tools.none
-        child: Container(
-          color: isSelected ? Colors.grey[300] : Colors.transparent,
-          child: IconButton(
-              onPressed: () {
-                if (provider.toolSelected != tool) {
-                  provider.toolSelected = tool;
-                } else {
-                  provider.toolSelected = Tools.none;
-                }
-              },
-              // has icons, tooltips, and semantics to make more accessible
-              icon: Icon(icon, semanticLabel: '$name drawing tool',),
-              padding: const EdgeInsets.all(10.0),
-              tooltip: '$name drawing tool',
-              // the icon buttons have a bigger size so it is easy for someone to touch
-              iconSize: 50,
-            ),
+        child: Semantics(
+          label: isSelected ? '$name drawing tool selected' : '',
+          child: Container(
+            color: isSelected ? Colors.grey[300] : Colors.transparent,
+            child: IconButton(
+                onPressed: () {
+                  if (provider.toolSelected != tool) {
+                    provider.toolSelected = tool;
+                  } else {
+                    provider.toolSelected = Tools.none;
+                  }
+                },
+                // has icons, tooltips, and semantics to make more accessible
+                icon: Icon(icon, semanticLabel: '$name drawing tool',),
+                padding: const EdgeInsets.all(10.0),
+                tooltip: '$name drawing tool',
+                // the icon buttons have a bigger size so it is easy for someone to touch
+                iconSize: 50,
+              ),
+          ),
         ),
     );
   }
@@ -89,18 +92,21 @@ class Palette extends StatelessWidget {
     return InkWell(
       onTap: () {provider.colorSelected = color;},
       // creates an iconbutton that when pressed, will select the corresponding color
-        child: Container(
-          color: isSelected ? Colors.grey[300] : Colors.transparent,
-          child: IconButton(
-              onPressed: () {provider.colorSelected = color;},
-              // has icons, tooltips, and semantics to make more accessible
-              // the color of the icon is the corresponding color
-              icon: Icon(Icons.square, semanticLabel: 'Color $name', color: color,),
-              padding: const EdgeInsets.all(10.0),
-              tooltip: 'Color $name',
-              // the icon buttons have a bigger size so it is easy for someone to touch
-              iconSize: 50,
-            ),
+        child: Semantics(
+          label: isSelected ? 'Color $name selected' : '',
+          child: Container(
+            color: isSelected ? Colors.grey[300] : Colors.transparent,
+            child: IconButton(
+                onPressed: () {provider.colorSelected = color;},
+                // has icons, tooltips, and semantics to make more accessible
+                // the color of the icon is the corresponding color
+                icon: Icon(Icons.square, semanticLabel: 'Color $name', color: color,),
+                padding: const EdgeInsets.all(10.0),
+                tooltip: 'Color $name',
+                // the icon buttons have a bigger size so it is easy for someone to touch
+                iconSize: 50,
+              ),
+          ),
         ),
     );
   }
